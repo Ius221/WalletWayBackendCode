@@ -2,6 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors')
 const userRouter = require('./router/user');
+const entryRouter = require('./router/entries');
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.use(cors({
 }))
 
 app.use(userRouter);
+app.use(entryRouter);
 
 mongoose
   .connect('mongodb+srv://Ayush:MtpYccsC7TSzcu1B@cluster0.dtsxwly.mongodb.net/')

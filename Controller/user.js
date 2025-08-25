@@ -2,8 +2,6 @@ const User = require('../Model/User');
 
 
 exports.formSubmit = (req, res, _) => {
-
-
     const { name, email, username, password, phone, dob, gender, profile_image, country } = req.body;
 
        const user = new User({
@@ -33,21 +31,5 @@ exports.formSubmit = (req, res, _) => {
             message: "Failed",
         });
         console.log(err)
-    });
-
-
-  
+    });  
 }
-/*
-: "Giovanna Jast",
-: "",
-: "",
-: "aaaa",
-confirm_password: "aaaa",
-: "695-686-27",
-: "",
-: "",
-: "https://mockmind-api.uifaces.co/content/human/80.jpg",
-: "",
-accept_terms: false,
-*/
