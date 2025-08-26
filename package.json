@@ -9,8 +9,11 @@
     "typescript": "^5"
   },
   "dependencies": {
+    "connect-mongodb-session": "^5.0.0",
     "cors": "^2.8.5",
     "express": "^5.1.0",
+    "express-session": "^1.18.2",
     "mongoose": "^8.18.0"
-  }
+  },
+  "private": true
 }
