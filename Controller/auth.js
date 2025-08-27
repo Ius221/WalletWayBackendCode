@@ -1,6 +1,6 @@
 exports.postUserLogin = (req, res, user) => {
     req.session.isLoggedIn = true;
-    console.log("You call post login method which is me");
+    console.log("You call post login method which is me", req.body);
     res.json({
         success: true,
         message: "You successfullly call post method from backend ",
