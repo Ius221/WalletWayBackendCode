@@ -54,3 +54,12 @@ exports.getUserLogin = (req, res) => {
         data: true,
     });
 }
+
+exports.postUserLogout = (req, res, _) => {
+    req.session.destroy(() => {
+        res.json({
+            success: true,
+            message: 'Session Destroyed successfully'
+        })
+    });
+}

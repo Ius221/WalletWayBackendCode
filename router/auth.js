@@ -8,4 +8,6 @@ router.get('/api/userLogin', authController.getUserLogin)
 
 router.post('/api/userlogin', authController.postUserLogin)
 
+router.post('/api/userlogout',authController.postUserLogout)
+
 module.exports = router;
