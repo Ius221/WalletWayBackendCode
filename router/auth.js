@@ -6,6 +6,6 @@ const authController = require('../Controller/auth')
 
 router.get('/api/userLogin', authController.getUserLogin)
 
-router.post('/api/userLogin', authController.postUserLogin)
+router.post('/api/userlogin', authController.postUserLogin)
 
 module.exports = router;

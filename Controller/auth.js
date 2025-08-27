@@ -1,15 +1,51 @@
-exports.postUserLogin = (req, res, user) => {
-    req.session.isLoggedIn = true;
-    console.log("You call post login method which is me", req.body);
-    res.json({
-        success: true,
-        message: "You successfullly call post method from backend ",
-        isLoggedIn: !!req.session.isLoggedIn
-    });
+const User = require('../Model/User')
+const bcryptjs = require("bcryptjs")
 
+exports.postUserLogin = (req, res, user) => {
+
+    const { email, password } = req.body;
+
+    if (email.trim() === '' || password.trim() === '') {
+        console.log("Empty field return here");
+        return res.json({
+            success: false,
+            message: "Field is empty"
+        })
+    }
+
+    User.findOne({ email, })
+        .then(user => {
+            if (!user) {
+                res.json({
+                    success: false,
+                    message: "Email not found"
+                })
+                return Promise.reject("stop the chain here")
+            }
+
+            return bcryptjs.compare(password, user.password)
+        })
+        .then(isCorrect => {
+            if (!isCorrect) {
+                res.json({
+                    success: false,
+                    message: "Password is incorrect"
+                })
+                return Promise.reject("stop the chain")
+            }
+
+            req.session.isLoggedIn = true;
+            res.json({
+                success: true,
+                message: "user Login Successfully",
+                isLoggedIn: req.session.isLoggedIn
+            })
+            console.log(isCorrect, '<--------');
+        })
+        .catch(err => console.error(err))
 }
 
-exports.getUserLogin = (req, res, user) => {
+exports.getUserLogin = (req, res) => {
     console.log("You get login method", req.session.isLoggedIn);
     res.json({
         success: true,

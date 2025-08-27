@@ -1,11 +1,11 @@
 const User = require('../Model/User');
-const bcrypt = require('bcrypt')
+const bcryptjs = require('bcryptjs')
 
 
 exports.formSubmit = (req, res, _) => {
     const { name, email, username, password, phone, dob, gender, profile_image, country } = req.body;
 
-    bcrypt.hash(password, 12)
+    bcryptjs.hash(password, 12)
         .then(hashPassword => {
             const user = new User({
                 name: name,

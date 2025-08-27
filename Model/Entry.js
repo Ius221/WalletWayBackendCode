@@ -25,6 +25,8 @@ const setEntry = new Schema({
         required: true,
         default: Date.now(),
     }
+}, {
+    timestamps: true,
 })
 
 module.exports = mongoose.model('Entry', setEntry)
