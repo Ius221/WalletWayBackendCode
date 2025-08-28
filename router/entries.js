@@ -9,6 +9,6 @@ const router = express.Router();
 
 router.post('/api/setentry', userMiddleware, entryController.setEntry)
 
-router.get('/api/getentries', entryController.getEntry)
+router.get('/api/getentries', userMiddleware, entryController.getEntry)
 
 module.exports = router;

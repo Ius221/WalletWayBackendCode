@@ -23,6 +23,10 @@ exports.postUserLogin = (req, res, user) => {
                 return Promise.reject("stop the chain here")
             }
 
+            req.session.userId = user._id;
+            req.session.email = user.email;
+            req.session.isLoggedIn = true;
+
             return bcryptjs.compare(password, user.password)
         })
         .then(isCorrect => {
@@ -35,7 +39,6 @@ exports.postUserLogin = (req, res, user) => {
             }
             req.session.isLoggedIn = true;
             req.session.email = email;
-            req.session.userId = user._id
             res.json({
                 success: true,
                 message: "user Login Successfully",

@@ -1,3 +1,4 @@
+// const { ObjectId } = require('mongoose').Types;
 const Entry = require("../Model/Entry");
 
 exports.setEntry = (req, res, _) => {
@@ -55,9 +56,8 @@ exports.setEntry = (req, res, _) => {
 
 exports.getEntry = (req, res, _) => {
     Entry
-        .find()
+        .find({ userId: req.userId })
         .then(abc => {
-            console.log(abc);
             res.send(abc)
         })
         .catch(err => console.log(err))
