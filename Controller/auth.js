@@ -33,8 +33,9 @@ exports.postUserLogin = (req, res, user) => {
                 })
                 return Promise.reject("stop the chain")
             }
-
             req.session.isLoggedIn = true;
+            req.session.email = email;
+            req.session.userId = user._id
             res.json({
                 success: true,
                 message: "user Login Successfully",

@@ -8,6 +8,8 @@ const MONGODB_CONNECTION = 'mongodb+srv://Ayush:MtpYccsC7TSzcu1B@cluster0.dtsxwl
 const userRouter = require('./router/user');
 const entryRouter = require('./router/entries');
 const authRouter = require("./router/auth")
+// my Middleware
+const userMiddleware = require("./middleware/user");
 
 const app = express();
 

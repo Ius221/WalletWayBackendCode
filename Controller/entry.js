@@ -32,6 +32,7 @@ exports.setEntry = (req, res, _) => {
         expense: outgoing,
         expenseCategory: expenseCategory,
         note: note,
+        userId: req.user,
     });
 
     registerEntry
@@ -61,15 +62,3 @@ exports.getEntry = (req, res, _) => {
         })
         .catch(err => console.log(err))
 }
-/*
-{
-  description: "Maiores minus eum il",
-  incoming: 973,
-  incomeCategory: "rent",
-  outgoing: null,
-  expenseCategory: "",
-  payment: "cash",
-  note: "Aut quia vero assume",
-  type: "income",
-}
-*/

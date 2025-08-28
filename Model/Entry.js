@@ -20,10 +20,10 @@ const setEntry = new Schema({
     expense: Number,
     expenseCategory: String,
     note: String,
-    date: {
-        type: Date,
+    userId: {
+        type: Schema.Types.ObjectId,
+        ref: 'User',
         required: true,
-        default: Date.now(),
     }
 }, {
     timestamps: true,
