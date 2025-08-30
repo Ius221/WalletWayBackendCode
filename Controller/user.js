@@ -3,7 +3,7 @@ const bcryptjs = require('bcryptjs')
 
 
 exports.formSubmit = (req, res, _) => {
-    const { name, email, username, password, phone, dob, gender, profile_image, country } = req.body;
+    const { name, email, username, password, phone, dob, gender, address } = req.body;
 
     User.findOne({ email })
         .then(user => {
@@ -20,8 +20,7 @@ exports.formSubmit = (req, res, _) => {
                 phone,
                 dob,
                 gender,
-                profile_image,
-                country,
+                address,
             });
 
             return newUser.save();
@@ -50,3 +49,24 @@ exports.formSubmit = (req, res, _) => {
         });
 
 }
+
+exports.getUser = (req, res) => {
+    // console.log(req.body);
+    const userId = req.body.fetchUserId;
+    User.findOne({ _id: userId })
+        .then(user => {
+            console.log(user)
+            res.json({
+                success: true,
+                message: "User found Successfully",
+                // data: JSON.stringify({ user })
+                data: user
+            });
+        })
+        .catch(e => console.error(e))
+}
+
+exports.userData = (req, res) => {
+    res.send("This is from user side");
+}
+

@@ -10,10 +10,8 @@ router.get('/', (req, res, _) => {
 
 router.post('/api/user', userController.formSubmit)
 
-router.get('/api/user', (req, res, _) => {
-  console.log(req.body)
-  res.send("Mongoose connected GET REQUEST");
-  res.end();
-})
+router.post('/api/getuser',userController.getUser)
+
+router.get('/api/user', userController.userData)
 
 module.exports = router;

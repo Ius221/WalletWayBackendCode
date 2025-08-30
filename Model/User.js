@@ -32,12 +32,13 @@ const userSchema = new Schema({
         type: String,
         required: true,
     },
-    country: String,
-    profile_image: {
+    address: {
         type: String,
         required: true,
-    }
+    },
 
+}, {
+    timestamps: true
 })
 
 module.exports = mongoose.model('User', userSchema)
